@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARC — Development Alternative Resource Centre</title>
+<meta name="description" content="DARC is a non-profit Albanian organisation with a consolidated track record in community development, youth empowerment and inclusive economic participation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --green-dark: #1a6b3c;
+  --green: #2e8b57;
+  --green-light: #4aaf6e;
+  --green-pale: #e8f5ec;
+  --orange: #d4722a;
+  --orange-light: #e8934d;
+  --orange-pale: #fdf0e6;
+  --red: #c0392b;
+  --white: #ffffff;
+  --off-white: #fafbf9;
+  --gray-50: #f7f8f6;
+  --gray-100: #eef0ec;
+  --gray-200: #dde0d9;
+  --gray-300: #b8bdb2;
+  --gray-500: #6b7260;
+  --gray-700: #3a3f34;
+  --gray-900: #1a1d16;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+  --nav-height: 72px;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
+body {
+  font-family: var(--font-body);
+  color: var(--gray-900);
+  background: var(--off-white);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- NAV ---- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  height: var(--nav-height);
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--gray-100);
+  transition: box-shadow 0.3s;
+}
+.nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,0.06); }
+.nav-inner {
+  max-width: 1280px; margin: 0 auto; height: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem;
+}
+.nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+.nav-logo img { height: 44px; width: auto; }
+.nav-logo span {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
+  color: var(--green-dark); letter-spacing: -0.02em;
+}
+.nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--gray-700); font-size: 0.9rem;
+  font-weight: 500; letter-spacing: 0.01em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--green); }
+
+/* Lang Toggle */
+.lang-toggle {
+  display: flex; background: var(--gray-100); border-radius: 6px; overflow: hidden;
+  border: 1px solid var(--gray-200);
+}
+.lang-btn {
+  padding: 6px 12px; font-size: 0.8rem; font-weight: 600;
+  border: none; background: transparent; cursor: pointer;
+  font-family: var(--font-body); color: var(--gray-500);
+  transition: all 0.2s;
+}
+.lang-btn.active { background: var(--green); color: var(--white); }
+
+/* Mobile Menu */
+.mobile-toggle {
+  display: none; background: none; border: none; cursor: pointer;
+  width: 36px; height: 36px; position: relative;
+}
+.mobile-toggle span {
+  display: block; width: 22px; height: 2px; background: var(--gray-700);
+  position: absolute; left: 7px; transition: all 0.3s;
+}
+.mobile-toggle span:nth-child(1) { top: 10px; }
+.mobile-toggle span:nth-child(2) { top: 17px; }
+.mobile-toggle span:nth-child(3) { top: 24px; }
+.mobile-toggle.open span:nth-child(1) { top: 17px; transform: rotate(45deg); }
+.mobile-toggle.open span:nth-child(2) { opacity: 0; }
+.mobile-toggle.open span:nth-child(3) { top: 17px; transform: rotate(-45deg); }
+
+/* ---- HERO ---- */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding: calc(var(--nav-height) + 4rem) 2rem 4rem;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(46,139,87,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(212,114,42,0.05) 0%, transparent 60%),
+    var(--off-white);
+  position: relative; overflow: hidden;
+}
+.hero::after {
+  content: ''; position: absolute; top: 0; right: 0;
+  width: 40%; height: 100%;
+  background: linear-gradient(135deg, var(--green-pale) 0%, transparent 70%);
+  opacity: 0.5; pointer-events: none;
+}
+.hero-inner {
+  max-width: 1280px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  position: relative; z-index: 1;
+}
+.hero-text { max-width: 600px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.4rem 1rem; background: var(--green-pale);
+  border: 1px solid rgba(46,139,87,0.15); border-radius: 100px;
+  font-size: 0.8rem; font-weight: 600; color: var(--green-dark);
+  margin-bottom: 1.5rem; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.hero-badge::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--green); display: inline-block;
+}
+.hero h1 {
+  font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 1.15; font-weight: 700; color: var(--gray-900);
+  margin-bottom: 1.5rem; letter-spacing: -0.02em;
+}
+.hero h1 em {
+  font-style: normal; color: var(--green);
+  background: linear-gradient(135deg, var(--green-dark), var(--green-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {
+  font-size: 1.1rem; color: var(--gray-500); line-height: 1.8;
+  margin-bottom: 2rem; max-width: 500px;
+}
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.85rem 2rem; font-size: 0.9rem; font-weight: 600;
+  font-family: var(--font-body); border-radius: 8px;
+  text-decoration: none; cursor: pointer; transition: all 0.25s;
+  border: none;
+}
+.btn-primary {
+  background: var(--green); color: var(--white);
+  box-shadow: 0 2px 12px rgba(46,139,87,0.25);
+}
+.btn-primary:hover { background: var(--green-dark); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(46,139,87,0.3); }
+.btn-outline {
+  background: transparent; color: var(--gray-700);
+  border: 1.5px solid var(--gray-200);
+}
+.btn-outline:hover { border-color: var(--green); color: var(--green); }
+
+.hero-visual {
+  display: flex; justify-content: center; align-items: center;
+}
+.hero-logo-wrap {
+  width: 340px; height: 340px;
+  background: var(--white);
+  border-radius: 24px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+  border: 1px solid var(--gray-100);
+  position: relative;
+}
+.hero-logo-wrap img { width: 260px; height: auto; }
+.hero-logo-wrap::before {
+  content: ''; position: absolute; inset: -12px;
+  border: 2px dashed var(--gray-200); border-radius: 32px;
+  opacity: 0.5;
+}
+
+/* Stats bar */
+.stats-bar {
+  margin-top: 3rem; display: flex; gap: 3rem;
+}
+.stat-item { display: flex; flex-direction: column; }
+.stat-num {
+  font-family: var(--font-display); font-size: 2rem; font-weight: 700;
+  color: var(--green-dark); line-height: 1;
+}
+.stat-label { font-size: 0.82rem; color: var(--gray-500); margin-top: 0.25rem; }
+
+/* ---- SECTIONS ---- */
+section { padding: 6rem 2rem; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--green); margin-bottom: 0.75rem;
+}
+.section-label::before {
+  content: ''; width: 24px; height: 2px; background: var(--green);
+  display: inline-block;
+}
+.section-title {
+  font-family: var(--font-display); font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 700; color: var(--gray-900); line-height: 1.2;
+  margin-bottom: 1rem; letter-spacing: -0.015em;
+}
+.section-subtitle {
+  font-size: 1.05rem; color: var(--gray-500); max-width: 600px;
+  line-height: 1.8; margin-bottom: 3rem;
+}
+
+/* ---- ABOUT ---- */
+.about { background: var(--white); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.about-text p { color: var(--gray-700); margin-bottom: 1.25rem; font-size: 1rem; }
+
+.values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+.value-card {
+  padding: 1.25rem 1.5rem; background: var(--gray-50);
+  border-radius: 10px; border: 1px solid var(--gray-100);
+  transition: all 0.25s;
+}
+.value-card:hover { border-color: var(--green); background: var(--green-pale); }
+.value-card h4 {
+  font-size: 0.9rem; font-weight: 600; color: var(--gray-900);
+  margin-bottom: 0.25rem;
+}
+.value-card p { font-size: 0.82rem; color: var(--gray-500); line-height: 1.5; }
+
+/* ---- AREAS / EXPERTISE ---- */
+.areas { background: var(--off-white); }
+.areas-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.area-card {
+  background: var(--white); border-radius: 14px; padding: 2rem;
+  border: 1px solid var(--gray-100);
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.area-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: linear-gradient(90deg, var(--green), var(--orange));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+}
+.area-card:hover { border-color: var(--green-light); box-shadow: 0 8px 30px rgba(0,0,0,0.05); transform: translateY(-2px); }
+.area-card:hover::before { transform: scaleX(1); }
+.area-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--green-pale); display: flex;
+  align-items: center; justify-content: center;
+  font-size: 1.2rem; margin-bottom: 1.25rem;
+}
+.area-card h3 {
+  font-family: var(--font-display); font-size: 1.1rem; font-weight: 600;
+  color: var(--gray-900); margin-bottom: 0.75rem; line-height: 1.3;
+}
+.area-card p { font-size: 0.88rem; color: var(--gray-500); line-height: 1.7; }
+
+/* ---- PROJECTS ---- */
+.projects { background: var(--white); }
+.project-filters {
+  display: flex; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 0.5rem 1.25rem; border-radius: 100px; border: 1.5px solid var(--gray-200);
+  background: transparent; font-family: var(--font-body);
+  font-size: 0.85rem; font-weight: 500; color: var(--gray-500);
+  cursor: pointer; transition: all 0.2s;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--green); color: var(--white); border-color: var(--green);
+}
+.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.project-card {
+  background: var(--gray-50); border-radius: 14px; padding: 2rem;
+  border: 1px solid var(--gray-100); transition: all 0.3s;
+  display: flex; flex-direction: column;
+}
+.project-card:hover { border-color: var(--green-light); box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+.project-status {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.06em; margin-bottom: 0.75rem;
+}
+.project-status.completed { color: var(--green); }
+.project-status.ongoing { color: var(--orange); }
+.project-status.upcoming { color: var(--gray-500); }
+.project-status::before {
+  content: ''; width: 7px; height: 7px; border-radius: 50%;
+}
+.project-status.completed::before { background: var(--green); }
+.project-status.ongoing::before { background: var(--orange); }
+.project-status.upcoming::before { background: var(--gray-300); }
+.project-card h3 {
+  font-family: var(--font-display); font-size: 1.1rem; font-weight: 600;
+  color: var(--gray-900); margin-bottom: 0.75rem; line-height: 1.35;
+}
+.project-card p { font-size: 0.88rem; color: var(--gray-500); line-height: 1.7; flex: 1; }
+.project-meta {
+  display: flex; gap: 1.5rem; margin-top: 1.25rem; padding-top: 1rem;
+  border-top: 1px solid var(--gray-200);
+}
+.project-meta span { font-size: 0.8rem; color: var(--gray-500); }
+.project-meta strong { color: var(--gray-700); }
+
+/* ---- GALLERY ---- */
+.gallery { background: var(--off-white); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 200px;
+  gap: 1rem;
+}
+.gallery-item {
+  border-radius: 12px; overflow: hidden; position: relative;
+  cursor: pointer; transition: all 0.3s;
+  background: var(--gray-200);
+}
+.gallery-item:hover { transform: scale(1.02); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+.gallery-item.tall { grid-row: span 2; }
+.gallery-item.wide { grid-column: span 2; }
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.4s;
+}
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-placeholder {
+  width: 100%; height: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--green-pale), var(--orange-pale));
+  color: var(--gray-500); font-size: 0.85rem; text-align: center; padding: 1rem;
+}
+.gallery-placeholder svg { width: 32px; height: 32px; margin-bottom: 0.5rem; opacity: 0.4; }
+
+/* ---- PARTNERS ---- */
+.partners { background: var(--white); }
+.partners-categories { display: flex; flex-direction: column; gap: 2.5rem; }
+.partner-category h3 {
+  font-family: var(--font-display); font-size: 1.15rem; font-weight: 600;
+  color: var(--gray-900); margin-bottom: 1rem;
+  padding-bottom: 0.5rem; border-bottom: 2px solid var(--green-pale);
+}
+.partner-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.partner-tag {
+  padding: 0.5rem 1.1rem; background: var(--gray-50);
+  border: 1px solid var(--gray-100); border-radius: 8px;
+  font-size: 0.85rem; color: var(--gray-700);
+  transition: all 0.2s; font-weight: 450;
+}
+.partner-tag:hover {
+  background: var(--green-pale); border-color: rgba(46,139,87,0.2);
+  color: var(--green-dark);
+}
+
+/* ---- CONTACT ---- */
+.contact {
+  background: var(--gray-900); color: var(--white); position: relative;
+  overflow: hidden;
+}
+.contact::before {
+  content: ''; position: absolute; top: 0; right: 0;
+  width: 50%; height: 100%;
+  background: radial-gradient(ellipse at 80% 50%, rgba(46,139,87,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.contact .section-label { color: var(--green-light); }
+.contact .section-label::before { background: var(--green-light); }
+.contact .section-title { color: var(--white); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; position: relative; z-index: 1; }
+.contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+.contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+.contact-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.contact-icon svg { width: 18px; height: 18px; stroke: var(--green-light); fill: none; stroke-width: 2; }
+.contact-item h4 { font-size: 0.82rem; color: var(--gray-300); font-weight: 500; margin-bottom: 0.15rem; }
+.contact-item p { font-size: 0.95rem; color: var(--white); }
+.contact-item a { color: var(--green-light); text-decoration: none; }
+.contact-item a:hover { text-decoration: underline; }
+.contact-map {
+  border-radius: 14px; overflow: hidden; min-height: 280px;
+  background: var(--gray-700);
+}
+.contact-map iframe { width: 100%; height: 100%; border: 0; min-height: 280px; filter: grayscale(0.3); }
+
+/* ---- FOOTER ---- */
+.footer {
+  background: var(--gray-900); border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 2rem; text-align: center;
+}
+.footer p { font-size: 0.82rem; color: var(--gray-500); }
+
+/* ---- MOBILE ---- */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero-text { max-width: 100%; }
+  .hero p { max-width: 100%; margin-left: auto; margin-right: auto; }
+  .hero-cta { justify-content: center; }
+  .hero-visual { order: -1; }
+  .hero-logo-wrap { width: 240px; height: 240px; }
+  .hero-logo-wrap img { width: 180px; }
+  .stats-bar { justify-content: center; }
+  .about-grid { grid-template-columns: 1fr; }
+  .areas-grid { grid-template-columns: 1fr 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  :root { --nav-height: 64px; }
+  .nav-links { 
+    display: none; flex-direction: column;
+    position: absolute; top: var(--nav-height); left: 0; right: 0;
+    background: var(--white); padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--gray-100);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    gap: 1rem;
+  }
+  .nav-links.open { display: flex; }
+  .mobile-toggle { display: block; }
+  section { padding: 4rem 1.25rem; }
+  .hero { padding: calc(var(--nav-height) + 2rem) 1.25rem 3rem; min-height: auto; }
+  .areas-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
+  .values-grid { grid-template-columns: 1fr; }
+  .stats-bar { flex-wrap: wrap; gap: 2rem; }
+}
+
+/* Animations */
+.fade-in {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* Hidden language content */
+[data-lang] { display: none; }
+[data-lang].active-lang { display: block; }
+span[data-lang].active-lang, a[data-lang].active-lang,
+em[data-lang].active-lang { display: inline; }
+.project-card[data-lang].active-lang,
+.area-card[data-lang].active-lang { display: flex; }
+div[data-lang].active-lang { display: block; }
+.hero-cta [data-lang].active-lang { display: inline-flex; }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="DARC_logo.png" alt="DARC Logo">
+      <span>D.A.R.C.</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" data-lang="en" class="active-lang">About</a><a href="#about" data-lang="sq">Rreth Nesh</a></li>
+      <li><a href="#areas" data-lang="en" class="active-lang">Expertise</a><a href="#areas" data-lang="sq">Ekspertiza</a></li>
+      <li><a href="#projects" data-lang="en" class="active-lang">Projects</a><a href="#projects" data-lang="sq">Projekte</a></li>
+      <li><a href="#gallery" data-lang="en" class="active-lang">Gallery</a><a href="#gallery" data-lang="sq">Galeria</a></li>
+      <li><a href="#partners" data-lang="en" class="active-lang">Partners</a><a href="#partners" data-lang="sq">Partnerët</a></li>
+      <li><a href="#contact" data-lang="en" class="active-lang">Contact</a><a href="#contact" data-lang="sq">Kontakt</a></li>
+      <li>
+        <div class="lang-toggle">
+          <button class="lang-btn active" data-langbtn="en">EN</button>
+          <button class="lang-btn" data-langbtn="sq">SQ</button>
+        </div>
+      </li>
+    </ul>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span data-lang="en" class="active-lang">Empowering Communities Since 2009</span>
+        <span data-lang="sq">Fuqizimi i Komuniteteve që nga 2009</span>
+      </div>
+      <h1>
+        <span data-lang="en" class="active-lang">Building <em>Inclusive</em> & Sustainable Futures in Albania</span>
+        <span data-lang="sq">Ndërtimi i një të Ardhme <em>Gjithëpërfshirëse</em> dhe të Qëndrueshme në Shqipëri</span>
+      </h1>
+      <p data-lang="en" class="active-lang">DARC is a non-profit Albanian organisation dedicated to community development, youth empowerment and inclusive economic participation across the Western Balkans.</p>
+      <p data-lang="sq">DARC është një organizatë jofitimprurëse shqiptare e dedikuar ndaj zhvillimit komunitar, fuqizimit të rinisë dhe pjesëmarrjes ekonomike gjithëpërfshirëse në Ballkanin Perëndimor.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary" data-lang="en" style="display:inline-flex">
+          <span data-lang="en" class="active-lang">Our Projects</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7l7 7-7 7"/></svg>
+        </a>
+        <a href="#projects" class="btn btn-primary" data-lang="sq">
+          <span data-lang="sq">Projektet Tona</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-7-7l7 7-7 7"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-outline" data-lang="en" style="display:inline-flex">Get in Touch</a>
+        <a href="#contact" class="btn btn-outline" data-lang="sq">Na Kontaktoni</a>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-num">15+</span>
+          <span class="stat-label" data-lang="en" class="active-lang">Years Active</span>
+          <span class="stat-label" data-lang="sq">Vite Aktive</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">30+</span>
+          <span class="stat-label" data-lang="en" class="active-lang">Expert Network</span>
+          <span class="stat-label" data-lang="sq">Rrjeti i Ekspertëve</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">16+</span>
+          <span class="stat-label" data-lang="en" class="active-lang">Municipalities</span>
+          <span class="stat-label" data-lang="sq">Bashki</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-logo-wrap">
+        <img src="DARC_logo.png" alt="DARC — Development Alternative Resource Centre">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner fade-in">
+    <div class="about-grid">
+      <div>
+        <div class="section-label">
+          <span data-lang="en" class="active-lang">Who We Are</span>
+          <span data-lang="sq">Kush Jemi</span>
+        </div>
+        <h2 class="section-title">
+          <span data-lang="en" class="active-lang">Development Alternative Resource Centre</span>
+          <span data-lang="sq">Qendra Burimore e Alternativave të Zhvillimit</span>
+        </h2>
+        <div data-lang="en" class="active-lang about-text">
+          <p>Established in 2009 and restructured in 2015, DARC has progressively positioned youth engagement at the centre of its programming, recognising young people as key drivers of social transformation, innovation, and democratic participation.</p>
+          <p>DARC combines research, policy analysis, institutional capacity building, and direct community interventions to empower people, especially youth, strengthen public institutions, and promote sustainable local development.</p>
+          <p>Built on the principle of cross-sector collaboration, DARC works with public institutions, private actors, academia, and civil society to bridge the gap between policymaking and grassroots realities. It is recognised as a reference actor in EU integration reforms, social inclusion, sustainable development, gender equality, and the green agenda.</p>
+        </div>
+        <div data-lang="sq" class="about-text">
+          <p>E themeluar në vitin 2009 dhe e ristrukturuar në 2015, DARC ka pozicionuar gradualisht angazhimin rinor në qendër të programimit të saj, duke njohur të rinjtë si shtytës kryesorë të transformimit social, inovacionit dhe pjesëmarrjes demokratike.</p>
+          <p>DARC kombinon kërkimin shkencor, analizën e politikave, ndërtimin e kapaciteteve institucionale dhe ndërhyrjet e drejtpërdrejta komunitare për të fuqizuar njerëzit, veçanërisht të rinjtë, për të forcuar institucionet publike dhe për të promovuar zhvillimin e qëndrueshëm lokal.</p>
+          <p>E ndërtuar mbi parimin e bashkëpunimit ndërsektorial, DARC punon me institucione publike, aktorë privatë, akademinë dhe shoqërinë civile për të uruar hendekun midis politikëbërjes dhe realiteteve në terren.</p>
+        </div>
+      </div>
+      <div>
+        <h3 class="section-title" style="font-size: 1.4rem; margin-bottom: 0.5rem; margin-top: 1rem;">
+          <span data-lang="en" class="active-lang">Mission</span>
+          <span data-lang="sq">Misioni</span>
+        </h3>
+        <p data-lang="en" class="active-lang" style="color: var(--gray-500); margin-bottom: 2rem; font-size: 0.95rem;">To empower communities, youth and institutions through innovative solutions, evidence-based research, and participatory approaches that promote social inclusion, decent employment, and democratic governance in Albania and the Western Balkans.</p>
+        <p data-lang="sq" style="color: var(--gray-500); margin-bottom: 2rem; font-size: 0.95rem;">Të fuqizojmë komunitetet, të rinjtë dhe institucionet përmes zgjidhjeve novatore, kërkimit shkencor të bazuar në evidenca dhe qasjeve pjesëmarrëse që promovojnë përfshirjen sociale, punësimin e denjë dhe qeverisjen demokratike në Shqipëri dhe Ballkanin Perëndimor.</p>
+        
+        <h4 style="font-size: 1rem; font-weight: 600; margin-bottom: 1rem; color: var(--gray-900);">
+          <span data-lang="en" class="active-lang">Core Values</span>
+          <span data-lang="sq">Vlerat Themelore</span>
+        </h4>
+        <div class="values-grid">
+          <div class="value-card">
+            <h4 data-lang="en" class="active-lang">Integrity</h4><h4 data-lang="sq">Integriteti</h4>
+            <p data-lang="en" class="active-lang">Transparency and honesty in every process</p>
+            <p data-lang="sq">Transparencë dhe ndershmëri në çdo proces</p>
+          </div>
+          <div class="value-card">
+            <h4 data-lang="en" class="active-lang">Innovation</h4><h4 data-lang="sq">Inovacioni</h4>
+            <p data-lang="en" class="active-lang">New solutions for complex challenges</p>
+            <p data-lang="sq">Zgjidhje të reja për sfida komplekse</p>
+          </div>
+          <div class="value-card">
+            <h4 data-lang="en" class="active-lang">Inclusiveness</h4><h4 data-lang="sq">Gjithëpërfshirja</h4>
+            <p data-lang="en" class="active-lang">No individual or group is left behind</p>
+            <p data-lang="sq">Asnjë individ apo grup nuk mbetet pas</p>
+          </div>
+          <div class="value-card">
+            <h4 data-lang="en" class="active-lang">Youth Participation</h4><h4 data-lang="sq">Pjesëmarrja Rinore</h4>
+            <p data-lang="en" class="active-lang">Engaging young people in decision-making</p>
+            <p data-lang="sq">Angazhimi i të rinjve në vendimmarrje</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS OF EXPERTISE -->
+<section class="areas" id="areas">
+  <div class="section-inner fade-in">
+    <div class="section-label">
+      <span data-lang="en" class="active-lang">What We Do</span>
+      <span data-lang="sq">Çfarë Bëjmë</span>
+    </div>
+    <h2 class="section-title">
+      <span data-lang="en" class="active-lang">Areas of Expertise</span>
+      <span data-lang="sq">Fushat e Ekspertizës</span>
+    </h2>
+    <p class="section-subtitle">
+      <span data-lang="en" class="active-lang">DARC operates across strategic areas that intersect social, economic, and environmental development, grounded in strong research and practical field experience.</span>
+      <span data-lang="sq">DARC operon në fusha strategjike që ndërthuren me zhvillimin social, ekonomik dhe mjedisor, të bazuara në kërkime të forta dhe përvojë praktike në terren.</span>
+    </p>
+    <div class="areas-grid">
+      <!-- EN Cards -->
+      <div class="area-card" data-lang="en" style="display:flex; flex-direction:column;">
+        <div class="area-icon">🤝</div>
+        <h3>Social Inclusion & Community Development</h3>
+        <p>Designing and implementing initiatives that promote inclusion, strengthen community participation, and enhance access to quality social services for children, youth, and families.</p>
+      </div>
+      <div class="area-card" data-lang="en" style="display:flex; flex-direction:column;">
+        <div class="area-icon">🌱</div>
+        <h3>Youth Empowerment & Engagement</h3>
+        <p>Promoting youth leadership, civic engagement, skills development, and access to employment through integrated community-based interventions.</p>
+      </div>
+      <div class="area-card" data-lang="en" style="display:flex; flex-direction:column;">
+        <div class="area-icon">🌍</div>
+        <h3>Sustainable Economic & Environmental Development</h3>
+        <p>Promoting green growth, climate resilience, and sustainable energy transition through nature-based and community-driven solutions.</p>
+      </div>
+      <div class="area-card" data-lang="en" style="display:flex; flex-direction:column;">
+        <div class="area-icon">📊</div>
+        <h3>Policy Analysis & EU Integration</h3>
+        <p>Supporting evidence-based policymaking, public sector reform, and EU integration processes through analytical research and public dialogue.</p>
+      </div>
+      <div class="area-card" data-lang="en" style="display:flex; flex-direction:column;">
+        <div class="area-icon">🏛️</div>
+        <h3>Capacity Development & Institutional Strengthening</h3>
+        <p>Strengthening institutional and managerial capacities of public authorities, municipalities, and civil society through monitoring tools and training.</p>
+      </div>
+      <!-- SQ Cards -->
+      <div class="area-card" data-lang="sq">
+        <div class="area-icon">🤝</div>
+        <h3>Përfshirja Sociale dhe Zhvillimi Komunitar</h3>
+        <p>Hartimi dhe zbatimi i nismave që promovojnë përfshirjen, forcojnë pjesëmarrjen komunitare dhe përmirësojnë aksesin në shërbime sociale cilësore.</p>
+      </div>
+      <div class="area-card" data-lang="sq">
+        <div class="area-icon">🌱</div>
+        <h3>Fuqizimi dhe Angazhimi Rinor</h3>
+        <p>Promovimi i lidershipit rinor, angazhimit qytetar, zhvillimit të aftësive dhe aksesit në punësim përmes ndërhyrjeve komunitare të integruara.</p>
+      </div>
+      <div class="area-card" data-lang="sq">
+        <div class="area-icon">🌍</div>
+        <h3>Zhvillimi i Qëndrueshëm Ekonomik dhe Mjedisor</h3>
+        <p>Promovimi i rritjes së gjelbër, rezistencës ndaj klimës dhe tranzicionit energjetik të qëndrueshëm përmes zgjidhjeve të bazuara në natyrë.</p>
+      </div>
+      <div class="area-card" data-lang="sq">
+        <div class="area-icon">📊</div>
+        <h3>Analiza e Politikave dhe Integrimi në BE</h3>
+        <p>Mbështetja e politikëbërjes së bazuar në evidenca, reformës së sektorit publik dhe proceseve të integrimit në BE.</p>
+      </div>
+      <div class="area-card" data-lang="sq">
+        <div class="area-icon">🏛️</div>
+        <h3>Zhvillimi i Kapaciteteve dhe Forcimi Institucional</h3>
+        <p>Forcimi i kapaciteteve institucionale dhe menaxheriale të autoriteteve publike, bashkive dhe shoqërisë civile.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-inner fade-in">
+    <div class="section-label">
+      <span data-lang="en" class="active-lang">Our Work</span>
+      <span data-lang="sq">Puna Jonë</span>
+    </div>
+    <h2 class="section-title">
+      <span data-lang="en" class="active-lang">Projects</span>
+      <span data-lang="sq">Projektet</span>
+    </h2>
+    <p class="section-subtitle">
+      <span data-lang="en" class="active-lang">A selection of our completed, ongoing, and upcoming initiatives across Albania and the Western Balkans.</span>
+      <span data-lang="sq">Një përzgjedhje e nismave tona të përfunduara, në vazhdim dhe të ardhshme në Shqipëri dhe Ballkanin Perëndimor.</span>
+    </p>
+    <div class="project-filters">
+      <button class="filter-btn active" data-filter="all">
+        <span data-lang="en" class="active-lang">All</span><span data-lang="sq">Të gjitha</span>
+      </button>
+      <button class="filter-btn" data-filter="ongoing">
+        <span data-lang="en" class="active-lang">Ongoing</span><span data-lang="sq">Në vazhdim</span>
+      </button>
+      <button class="filter-btn" data-filter="completed">
+        <span data-lang="en" class="active-lang">Completed</span><span data-lang="sq">Të përfunduara</span>
+      </button>
+    </div>
+
+    <!-- EN Projects -->
+    <div class="projects-grid" data-lang="en" class="active-lang" style="display:grid">
+      <div class="project-card" data-status="ongoing">
+        <div class="project-status ongoing">Ongoing</div>
+        <h3>Community-Based Multifunctional Social Centre</h3>
+        <p>Establishment and management of an integrated social, educational, and psycho-social support centre for vulnerable groups under the EU4SocialCare Programme.</p>
+        <div class="project-meta"><span>Funder: <strong>EU</strong></span><span>Sector: <strong>Social Inclusion</strong></span></div>
+      </div>
+      <div class="project-card" data-status="ongoing">
+        <div class="project-status ongoing">Ongoing</div>
+        <h3>ARIANNA — Adriatic-Ionian Nature-Based Solutions</h3>
+        <p>Contributing to climate risk assessments and integrated natural resource management as the Albanian partner in the INTERREG IPA ADRION programme.</p>
+        <div class="project-meta"><span>Funder: <strong>IPA ADRION</strong></span><span>Sector: <strong>Environment</strong></span></div>
+      </div>
+      <div class="project-card" data-status="ongoing">
+        <div class="project-status ongoing">Ongoing</div>
+        <h3>MICA — Cross-Border Cooperation for One Health</h3>
+        <p>Supporting the adoption of the One Health approach to mitigate climate impacts on human health through cross-border cooperation.</p>
+        <div class="project-meta"><span>Funder: <strong>IPA South Adriatic</strong></span><span>Sector: <strong>Health / Environment</strong></span></div>
+      </div>
+      <div class="project-card" data-status="ongoing">
+        <div class="project-status ongoing">Ongoing</div>
+        <h3>SmartSave — Lower Energy Bills for a Brighter Future</h3>
+        <p>Promoting energy efficiency, responsible energy consumption, and awareness among households and schools in municipalities like Divjakë and Korçë.</p>
+        <div class="project-meta"><span>Sector: <strong>Energy / Environment</strong></span></div>
+      </div>
+      <div class="project-card" data-status="completed">
+        <div class="project-status completed">Completed</div>
+        <h3>Improving Access to Water and Sanitation for Roma and Egyptian Minorities</h3>
+        <p>Introduced participatory assessments and community mobilisation strategies to ensure inclusive access to basic water and sanitation services.</p>
+        <div class="project-meta"><span>Funder: <strong>World Bank</strong></span><span>Sector: <strong>WASH / Inclusion</strong></span></div>
+      </div>
+      <div class="project-card" data-status="completed">
+        <div class="project-status completed">Completed</div>
+        <h3>Youth Capital — Engagement of Young Community Leaders</h3>
+        <p>Strengthened youth leadership and local advocacy capacities, empowering young people as active contributors to community transformation.</p>
+        <div class="project-meta"><span>Sector: <strong>Youth</strong></span></div>
+      </div>
+      <div class="project-card" data-status="completed">
+        <div class="project-status completed">Completed</div>
+        <h3>Monitoring Municipal Public Procurement Processes</h3>
+        <p>Introduced participatory monitoring tools, improved service delivery mechanisms, and promoted transparency in local governance.</p>
+        <div class="project-meta"><span>Funder: <strong>LEVIZ Albania / Swiss Cooperation</strong></span><span>Sector: <strong>Governance</strong></span></div>
+      </div>
+      <div class="project-card" data-status="completed">
+        <div class="project-status completed">Completed</div>
+        <h3>Public Perceptions of the Justice Reform</h3>
+        <p>Provided data-driven insights informing institutional reforms and governance improvement through public perception research.</p>
+        <div class="project-meta"><span>Funder: <strong>SOROS Foundation</strong></span><span>Sector: <strong>Policy / Governance</strong></span></div>
+      </div>
+    </div>
+
+    <!-- SQ Projects -->
+    <div class="projects-grid" data-lang="sq">
+      <div class="project-card" data-status="ongoing">
+        <div class="project-status ongoing">Në vazhdim</div>
+        <h3>Qendra Sociale Multifunksionale e Bazuar në Komunitet</h3>
+        <p>Ngritja dhe menaxhimi i një qendre të integruar mbështetjeje sociale, edukative dhe psiko-sociale për grupet vulnerabël nën Programin EU4SocialCare.</p>
+        <div class="project-meta"><span>Financues: <strong>BE</strong></span><span>Sektori: <strong>Përfshirja Sociale</strong></span></div>
+      </div>
+      <div class="project-card" data-status="ongoing">
+        <div class="project-status ongoing">Në vazhdim</div>
+        <h3>ARIANNA — Zgjidhje të Bazuara në Natyrë Adriatiko-Joniane</h3>
+        <p>Kontribut në vlerësimet e riskut klimatik dhe menaxhimin e integruar të burimeve natyrore si partneri shqiptar në programin INTERREG IPA ADRION.</p>
+        <div class="project-meta"><span>Financues: <strong>IPA ADRION</strong></span><span>Sektori: <strong>Mjedisi</strong></span></div>
+      </div>
+      <div class="project-card" data-status="ongoing">
+        <div class="project-status ongoing">Në vazhdim</div>
+        <h3>MICA — Bashkëpunimi Ndërkufitar për Shëndetin e Përbashkët</h3>
+        <p>Mbështetja e adoptimit të qasjës One Health për të zbutur ndikimet klimatike në shëndetin e njeriut.</p>
+        <div class="project-meta"><span>Financues: <strong>IPA Adriatiku Jugor</strong></span><span>Sektori: <strong>Shëndeti / Mjedisi</strong></span></div>
+      </div>
+      <div class="project-card" data-status="ongoing">
+        <div class="project-status ongoing">Në vazhdim</div>
+        <h3>SmartSave — Fatura më të Ulëta Energjie për një të Ardhme më të Ndritur</h3>
+        <p>Promovimi i efiçiencës energjetike dhe konsumit të përgjegjshëm të energjisë në familje dhe shkolla në bashkitë Divjakë dhe Korçë.</p>
+        <div class="project-meta"><span>Sektori: <strong>Energjia / Mjedisi</strong></span></div>
+      </div>
+      <div class="project-card" data-status="completed">
+        <div class="project-status completed">Përfunduar</div>
+        <h3>Përmirësimi i Aksesit në Ujë dhe Sanitacion për Minoritetet Rome dhe Egjiptiane</h3>
+        <p>Futja e vlerësimeve pjesëmarrëse dhe strategjive të mobilizimit komunitar për të siguruar akses gjithëpërfshirës në shërbime bazë.</p>
+        <div class="project-meta"><span>Financues: <strong>Banka Botërore</strong></span><span>Sektori: <strong>WASH / Përfshirja</strong></span></div>
+      </div>
+      <div class="project-card" data-status="completed">
+        <div class="project-status completed">Përfunduar</div>
+        <h3>Kapitali Rinor — Angazhimi i Liderëve të Rinj Komunitar</h3>
+        <p>Forcimi i lidershipit rinor dhe kapaciteteve të avokacisë lokale, duke fuqizuar të rinjtë si kontribues aktivë në transformimin komunitar.</p>
+        <div class="project-meta"><span>Sektori: <strong>Rinia</strong></span></div>
+      </div>
+      <div class="project-card" data-status="completed">
+        <div class="project-status completed">Përfunduar</div>
+        <h3>Monitorimi i Proceseve të Prokurimit Publik Bashkiak</h3>
+        <p>Futja e mjeteve monitoruese pjesëmarrëse dhe promovimi i transparencës në qeverisjen lokale.</p>
+        <div class="project-meta"><span>Financues: <strong>LEVIZ Albania / Bashkëpunimi Zviceran</strong></span><span>Sektori: <strong>Qeverisja</strong></span></div>
+      </div>
+      <div class="project-card" data-status="completed">
+        <div class="project-status completed">Përfunduar</div>
+        <h3>Perceptimet Publike mbi Reformën në Drejtësi</h3>
+        <p>Ofrimi i njohurive të bazuara në të dhëna për reformën institucionale dhe përmirësimin e qeverisjes.</p>
+        <div class="project-meta"><span>Financues: <strong>Fondacioni SOROS</strong></span><span>Sektori: <strong>Politika / Qeverisja</strong></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-inner fade-in">
+    <div class="section-label">
+      <span data-lang="en" class="active-lang">Gallery</span>
+      <span data-lang="sq">Galeria</span>
+    </div>
+    <h2 class="section-title">
+      <span data-lang="en" class="active-lang">Our Work in Action</span>
+      <span data-lang="sq">Puna Jonë në Veprim</span>
+    </h2>
+    <p class="section-subtitle">
+      <span data-lang="en" class="active-lang">Moments captured from our projects and community initiatives across Albania.</span>
+      <span data-lang="sq">Momente të kapur nga projektet dhe nismat tona komunitare në Shqipëri.</span>
+    </p>
+    <div class="gallery-grid">
+      <div class="gallery-item tall">
+        <div class="gallery-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span data-lang="en" class="active-lang">Project photo 1</span><span data-lang="sq">Foto projekti 1</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span data-lang="en" class="active-lang">Project photo 2</span><span data-lang="sq">Foto projekti 2</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span data-lang="en" class="active-lang">Project photo 3</span><span data-lang="sq">Foto projekti 3</span>
+        </div>
+      </div>
+      <div class="gallery-item wide">
+        <div class="gallery-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span data-lang="en" class="active-lang">Project photo 4</span><span data-lang="sq">Foto projekti 4</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span data-lang="en" class="active-lang">Project photo 5</span><span data-lang="sq">Foto projekti 5</span>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+          <span data-lang="en" class="active-lang">Project photo 6</span><span data-lang="sq">Foto projekti 6</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners" id="partners">
+  <div class="section-inner fade-in">
+    <div class="section-label">
+      <span data-lang="en" class="active-lang">Partners & Networks</span>
+      <span data-lang="sq">Partnerët dhe Rrjetet</span>
+    </div>
+    <h2 class="section-title">
+      <span data-lang="en" class="active-lang">Our Collaboration Ecosystem</span>
+      <span data-lang="sq">Ekosistemi Ynë i Bashkëpunimit</span>
+    </h2>
+    <p class="section-subtitle">
+      <span data-lang="en" class="active-lang">DARC has built a broad collaboration ecosystem involving public, private, and international actors.</span>
+      <span data-lang="sq">DARC ka ndërtuar një ekosistem të gjerë bashkëpunimi me aktorë publikë, privatë dhe ndërkombëtarë.</span>
+    </p>
+    <div class="partners-categories">
+      <div class="partner-category">
+        <h3 data-lang="en" class="active-lang">Government Institutions</h3>
+        <h3 data-lang="sq">Institucione Qeveritare</h3>
+        <div class="partner-tags">
+          <span class="partner-tag">Ministry of Health and Social Protection</span>
+          <span class="partner-tag">Ministry of Finance and Economy</span>
+          <span class="partner-tag">Ministry of Education</span>
+          <span class="partner-tag">Ministry of Justice</span>
+          <span class="partner-tag">Ministry of Interior</span>
+          <span class="partner-tag">Ministry of Environment</span>
+          <span class="partner-tag">State Agency SPAC</span>
+        </div>
+      </div>
+      <div class="partner-category">
+        <h3 data-lang="en" class="active-lang">Municipalities</h3>
+        <h3 data-lang="sq">Bashkitë</h3>
+        <div class="partner-tags">
+          <span class="partner-tag">Tiranë</span>
+          <span class="partner-tag">Kavajë</span>
+          <span class="partner-tag">Dibër</span>
+          <span class="partner-tag">Bulqizë</span>
+          <span class="partner-tag">Rrogozhinë</span>
+          <span class="partner-tag">Divjakë</span>
+          <span class="partner-tag">Kuçovë</span>
+          <span class="partner-tag">Berat</span>
+          <span class="partner-tag">Korçë</span>
+          <span class="partner-tag">Durrës</span>
+          <span class="partner-tag">Gjirokastër</span>
+          <span class="partner-tag">Himarë</span>
+          <span class="partner-tag">Sarandë</span>
+          <span class="partner-tag">Vlorë</span>
+          <span class="partner-tag">Shkodër</span>
+          <span class="partner-tag">Elbasan</span>
+        </div>
+      </div>
+      <div class="partner-category">
+        <h3 data-lang="en" class="active-lang">International Partners</h3>
+        <h3 data-lang="sq">Partnerë Ndërkombëtarë</h3>
+        <div class="partner-tags">
+          <span class="partner-tag">EU Delegation to Albania</span>
+          <span class="partner-tag">UNICEF Albania</span>
+          <span class="partner-tag">UN Agencies</span>
+          <span class="partner-tag">World Vision Albania</span>
+          <span class="partner-tag">GIZ Albania</span>
+          <span class="partner-tag">World Bank</span>
+          <span class="partner-tag">Austrian Development Agency</span>
+          <span class="partner-tag">IPA Adrion</span>
+          <span class="partner-tag">IPA South Adriatic</span>
+          <span class="partner-tag">SOROS Foundation</span>
+        </div>
+      </div>
+      <div class="partner-category">
+        <h3 data-lang="en" class="active-lang">Civil Society & Private Sector</h3>
+        <h3 data-lang="sq">Shoqëria Civile dhe Sektori Privat</h3>
+        <div class="partner-tags">
+          <span class="partner-tag">LEVIZ Albania / Swiss Cooperation</span>
+          <span class="partner-tag">AMSHC</span>
+          <span class="partner-tag">REC Albania</span>
+          <span class="partner-tag">COPLAN</span>
+          <span class="partner-tag">One Telecommunications</span>
+          <span class="partner-tag">Vodafone Albania</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner fade-in">
+    <div class="section-label">
+      <span data-lang="en" class="active-lang">Contact</span>
+      <span data-lang="sq">Kontakt</span>
+    </div>
+    <h2 class="section-title">
+      <span data-lang="en" class="active-lang">Get in Touch</span>
+      <span data-lang="sq">Na Kontaktoni</span>
+    </h2>
+    <div class="contact-grid" style="margin-top: 2rem;">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h4 data-lang="en" class="active-lang">Address</h4><h4 data-lang="sq">Adresa</h4>
+            <p>Rruga Gjik Kuqali, Melrose Building, Tiranë, Albania</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <h4>Email</h4>
+            <p><a href="mailto:alternativazhvillimi@gmail.com">alternativazhvillimi@gmail.com</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <h4 data-lang="en" class="active-lang">Phone</h4><h4 data-lang="sq">Telefon</h4>
+            <p><a href="tel:+355694096555">+355 69 409 6555</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div>
+            <h4>Website</h4>
+            <p><a href="https://www.darc.org.al" target="_blank">www.darc.org.al</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="contact-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.0!2d19.82!3d41.33!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDHCsDE5JzQ4LjAiTiAxOcKwNDknMTIuMCJF!5e0!3m2!1sen!2s!4v1" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>&copy; <span id="year"></span> D.A.R.C. — Development Alternative Resource Centre. 
+    <span data-lang="en" class="active-lang">All rights reserved.</span>
+    <span data-lang="sq">Të gjitha të drejtat e rezervuara.</span>
+  </p>
+</footer>
+
+<script>
+// Year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Language Toggle
+let currentLang = 'en';
+const langBtns = document.querySelectorAll('.lang-btn');
+langBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const lang = btn.dataset.langbtn;
+    if (lang === currentLang) return;
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    langBtns.forEach(b => b.classList.toggle('active', b.dataset.langbtn === lang));
+    document.querySelectorAll('[data-lang]').forEach(el => {
+      el.classList.toggle('active-lang', el.dataset.lang === lang);
+    });
+    // Fix inline styles for hero CTA buttons
+    document.querySelectorAll('.hero-cta .btn[data-lang]').forEach(el => {
+      if (el.dataset.lang === lang) el.style.display = 'inline-flex';
+      else el.style.display = 'none';
+    });
+    // Fix projects grid
+    document.querySelectorAll('.projects-grid[data-lang]').forEach(el => {
+      el.style.display = el.dataset.lang === lang ? 'grid' : 'none';
+    });
+    // Fix area cards
+    document.querySelectorAll('.area-card[data-lang]').forEach(el => {
+      el.style.display = el.dataset.lang === lang ? 'flex' : 'none';
+    });
+  });
+});
+
+// Mobile menu
+const mobileToggle = document.getElementById('mobileToggle');
+const navLinks = document.getElementById('navLinks');
+mobileToggle.addEventListener('click', () => {
+  mobileToggle.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileToggle.classList.remove('open');
+    navLinks.classList.remove('open');
+  });
+});
+
+// Nav shadow on scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Project filters
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.project-card').forEach(card => {
+      if (filter === 'all' || card.dataset.status === filter) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
